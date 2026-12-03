@@ -126,7 +126,7 @@ pub mod meow {
                 return Some(gen_validmeow(true));
             }
         }
-        let regex = Regex::new(r"/^(gy(u+))/").unwrap();
+        let regex = Regex::new(r"^(gy(u+))").unwrap();
         if regex.is_match(&msg) {
             if is_upper {
                 return Some("st-stop splashing water on me,~!! hisss!!!! >.< ".to_string());
@@ -137,7 +137,7 @@ pub mod meow {
                 ));
             }
         }
-        let regex = Regex::new(r"/(w(a|o)nd(a|er)h(o+)(y+))/").unwrap();
+        let regex = Regex::new(r"^(w(a|o)nd(a|er)h(o+)(y+))").unwrap();
         if regex.is_match(&msg) {
             return Some(wonderList.choose(&mut rand::rng()).unwrap().to_string());
         }
