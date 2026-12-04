@@ -78,6 +78,10 @@ async fn event_handler(
     match event {
         serenity::FullEvent::Ready { data_about_bot, .. } => {
             println!("Logged in as {}", data_about_bot.user.name);
+            let commands = &framework.options().commands;
+            let create_commands = poise::builtins::create_application_commands(commands);
+
+            serenity::Command::set_global_commands(ctx, create_commands).await?;
         }
         serenity::FullEvent::Message { new_message } => {
             if new_message.author.bot {

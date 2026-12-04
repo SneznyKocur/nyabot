@@ -115,7 +115,7 @@ pub mod meow {
                 return Some(gen_validmeow(true));
             }
         }
-        let regex = Regex::new(r"/^(py(o+)n)/").unwrap();
+        let regex = Regex::new(r"^(py(o+)n)").unwrap();
         if regex.is_match(&msg) {
             if is_upper {
                 return Some(format!(
