@@ -80,6 +80,16 @@ pub mod meow {
 
         meow
     }
+    pub fn is_meow(message: &str) -> bool {
+        let msg = message.to_lowercase();
+        for regex_str in nyaMatch.iter() {
+            let regex = Regex::new(regex_str).unwrap();
+            if regex.is_match(&msg) {
+                return true;
+            }
+        }
+        false
+    }
     pub fn meow_handler(message: &str) -> Option<String> {
         let msg = message.to_lowercase();
         let is_upper = message.to_uppercase() == message;

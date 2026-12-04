@@ -93,18 +93,19 @@ async fn event_handler(
             };
             let response = meow::meow_handler(&new_message.content);
             if let Some(response) = response {
-                let snapshot = {
-                    let mut lb = data.meowslb.lock().await;
-                    let guild_lb = lb.entry(guild_id.get()).or_default();
-                    let count = guild_lb.entry(new_message.author.id.get()).or_insert(0);
-                    *count += 1;
-                    lb.clone()
-                };
-                fs::write(
-                    "meows.json",
-                    serde_json::to_string_pretty(&SavedData { meowslb: snapshot })?,
-                )?;
-
+                if meow::is_meow(&new_message.content) {
+                    let snapshot = {
+                        let mut lb = data.meowslb.lock().await;
+                        let guild_lb = lb.entry(guild_id.get()).or_default();
+                        let count = guild_lb.entry(new_message.author.id.get()).or_insert(0);
+                        *count += 1;
+                        lb.clone()
+                    };
+                    fs::write(
+                        "meows.json",
+                        serde_json::to_string_pretty(&SavedData { meowslb: snapshot })?,
+                    )?;
+                }
                 new_message.reply(ctx, response).await?;
             }
         }
