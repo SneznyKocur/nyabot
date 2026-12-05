@@ -23,7 +23,7 @@ pub async fn leaderboard(ctx: Context<'_>) -> Result<(), Error> {
             for (i, (user_id, count)) in leaderboard.iter().enumerate() {
                 let username = UserId::new(**user_id).to_user(ctx).await?.name;
                 fields.push((
-                    format!("{}. {}", i + 1, username),
+                    format!("#{} | {}", i + 1, username),
                     format!("{} meows", count),
                     false,
                 ));
