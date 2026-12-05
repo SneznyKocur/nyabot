@@ -21,11 +21,7 @@ pub async fn leaderboard(ctx: Context<'_>) -> Result<(), Error> {
             let mut leaderboard: Vec<(&u64, &u64)> = servermeows.iter().collect();
             leaderboard.sort_by(|a, b| b.1.cmp(a.1));
             for (i, (user_id, count)) in leaderboard.iter().enumerate() {
-                let username = UserId::new(**user_id)
-                    .to_user(ctx)
-                    .await?
-                    .global_name
-                    .unwrap_or(user_id.to_string());
+                let username = UserId::new(**user_id).to_user(ctx).await?.name;
                 fields.push((
                     format!("{}. {}", i + 1, username),
                     format!("{} meows", count),
