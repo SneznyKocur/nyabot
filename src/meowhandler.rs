@@ -62,7 +62,7 @@ pub mod meow {
         r"^(m(a+)(o+))",
     ];
 
-    fn random_additions(meow: String) -> String {
+    fn random_additions(mut meow: String) -> String {
         let mut rng: ThreadRng = rand::rng();
         let random_additions = rand::random_range(0.0..1.0);
         if (random_additions >= 0.66) {
