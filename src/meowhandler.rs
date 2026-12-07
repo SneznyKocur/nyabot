@@ -1,6 +1,8 @@
 pub mod meow {
 
-    use rand::{rngs::ThreadRng, seq::IndexedRandom};
+    use std::fmt::format;
+
+    use rand::{random_range, rngs::ThreadRng, seq::IndexedRandom};
     use regex::Regex;
 
     const nyaList: &'static [&'static str] = &[
@@ -8,6 +10,11 @@ pub mod meow {
         "mrrrow", "mrrrrow", "mew", "purr", "purrr", "purrrr", "purrrrr", "miau", "miauu", "myau",
         "myauu",
     ];
+
+    const woofList: &'static [&'static str] = &[
+        "woof", "bark", "bau", "bau bau", "arf", "wruff", "wan", "awruff", "bwoof", "ruff", "yip",
+    ];
+
     const kaomojiList: &'static [&'static str] = &[
         " :3",
         " >w<",
@@ -16,9 +23,9 @@ pub mod meow {
         " >.<",
         " (๑╹ω╹๑ )",
         " ^^",
-        ">.<<~",
-        "<3",
-        "(=^･ω･^=)",
+        " >.<<~",
+        " <3",
+        " (=^･ω･^=)",
     ];
     const unsureList: &'static [&'static str] = &["um,, ", "uhh.. ", "ettooo,. "];
     const wonderList: &'static [&'static str] = &[
@@ -55,17 +62,7 @@ pub mod meow {
         r"^(m(a+)(o+))",
     ];
 
-    fn gen_validmeow(is_other_animal: bool) -> String {
-        let mut rng: ThreadRng = rand::rng();
-        let mut meow = String::new();
-        if let Some(pick) = nyaList.choose(&mut rng) {
-            meow.push_str(pick);
-        }
-        if is_other_animal {
-            if let Some(pick) = unsureList.choose(&mut rng) {
-                meow = format!("{}{}", pick, meow);
-            }
-        }
+    fn random_additions(meow: String) -> String {
         let random_additions = rand::random_range(0.0..1.0);
         if (random_additions >= 0.66) {
             meow.push_str("~?");
@@ -77,9 +74,38 @@ pub mod meow {
                 meow.push_str(pick);
             }
         }
-
         meow
     }
+
+    fn gen_validmeow(is_other_animal: bool) -> String {
+        let mut rng: ThreadRng = rand::rng();
+        let mut meow = String::new();
+        if let Some(pick) = nyaList.choose(&mut rng) {
+            meow.push_str(pick);
+        }
+        if is_other_animal {
+            if let Some(pick) = unsureList.choose(&mut rng) {
+                meow = format!("{}{}", pick, meow);
+            }
+        }
+        meow = random_additions(meow);
+        meow
+    }
+    fn gen_validwoof(is_other_animal: bool) -> String {
+        let mut rng: ThreadRng = rand::rng();
+        let mut meow = String::new();
+        if let Some(pick) = woofList.choose(&mut rng) {
+            meow.push_str(pick);
+        }
+        if is_other_animal {
+            if let Some(pick) = unsureList.choose(&mut rng) {
+                meow = format!("{}{}", pick, meow);
+            }
+        }
+        meow = random_additions(meow);
+        meow
+    }
+
     pub fn is_meow(message: &str) -> bool {
         let msg = message.to_lowercase();
         for regex_str in nyaMatch.iter() {
@@ -107,11 +133,9 @@ pub mod meow {
             let regex = Regex::new(regex_str).unwrap();
             if regex.is_match(&msg) {
                 if is_upper {
-                    return Some(
-                        "too loud >.<,, a-and,, i-i'm not sure how to bark ><".to_string(),
-                    );
+                    return Some("too loud >.<,,".to_string());
                 } else {
-                    return Some("im,, not sure how to bark >.<,,".to_string());
+                    return Some(gen_validwoof(true));
                 }
             }
         }
@@ -145,6 +169,20 @@ pub mod meow {
                     "{} water puppy,.? d-dont get water on me >_<~!! hiss~!!!",
                     unsureList.choose(&mut rand::rng()).unwrap()
                 ));
+            }
+        }
+        let regex = Regex::new(r"^(aw(o+))").unwrap();
+        if regex.is_match(&msg) {
+            if is_upper {
+                return Some(random_additions(format!(
+                    "AW{}",
+                    "O".repeat(random_range(0..8))
+                )));
+            } else {
+                return Some(random_additions(format!(
+                    "aw{}",
+                    "o".repeat(random_range(0..8))
+                )));
             }
         }
         let regex = Regex::new(r"^(w(a|o)nd(a|er)h(o+)(y+))").unwrap();
