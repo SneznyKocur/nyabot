@@ -63,6 +63,7 @@ pub mod meow {
     ];
 
     fn random_additions(meow: String) -> String {
+        let mut rng: ThreadRng = rand::rng();
         let random_additions = rand::random_range(0.0..1.0);
         if (random_additions >= 0.66) {
             meow.push_str("~?");
