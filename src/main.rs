@@ -1,4 +1,4 @@
-use poise::serenity_prelude::{self as serenity, Options};
+use poise::serenity_prelude::{self as serenity};
 use std::fs;
 use std::{collections::HashMap, env::var};
 use tokio::sync::Mutex;

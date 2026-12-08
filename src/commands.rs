@@ -1,8 +1,7 @@
 use poise::CreateReply;
-use poise::serenity_prelude::{CreateEmbed, Embed, EmbedField, UserId};
+use poise::serenity_prelude::{CreateEmbed, UserId};
 
 use crate::{Context, Error};
-use std::collections::HashMap;
 use std::env::var;
 
 #[poise::command(slash_command, prefix_command)]
