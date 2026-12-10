@@ -1,7 +1,5 @@
 pub mod meow {
 
-    
-
     use rand::{random_range, rngs::ThreadRng, seq::IndexedRandom};
     use regex::Regex;
 
@@ -46,7 +44,7 @@ pub mod meow {
         r"^(wan)+\b",
         r"^(awru?f+)",
         r"^(b(w+)o{2,}f+)",
-        r"^(w(r+)u+f+)",
+        r"^(w(r+)u?+f+)",
     ];
     const NYA_MATCH: &'static [&'static str] = &[
         r"^(m(r{2,})p)",
@@ -161,7 +159,7 @@ pub mod meow {
                 return Some(gen_validmeow(true));
             }
         }
-        let regex = Regex::new(r"^(gy(u+))").unwrap();
+        let regex = Regex::new(r"fastfetpo").unwrap();
         if regex.is_match(&msg) {
             if is_upper {
                 return Some("st-stop splashing water on me,~!! hisss!!!! >.< ".to_string());

@@ -1,3 +1,4 @@
+use poise::CreateReply;
 use poise::serenity_prelude::{self as serenity};
 use std::fs;
 use std::{collections::HashMap, env::var};
@@ -36,10 +37,12 @@ async fn main() {
     dotenv::dotenv().ok();
     let token = var("DISCORD_TOKEN")
         .expect("Missing `DISCORD_TOKEN` env var, see README for more information.");
-    let intents =
-        serenity::GatewayIntents::non_privileged() | serenity::GatewayIntents::MESSAGE_CONTENT;
+    let intents = serenity::GatewayIntents::non_privileged()
+        | serenity::GatewayIntents::MESSAGE_CONTENT
+        | serenity::GatewayIntents::DIRECT_MESSAGES;
 
     let options = poise::FrameworkOptions {
+        on_error: |err| Box::pin(err_handler(err)),
         event_handler: |framework, event| Box::pin(event_handler(framework, event)),
         commands: vec![commands::leaderboard()],
         prefix_options: poise::PrefixFrameworkOptions {
@@ -68,6 +71,25 @@ async fn main() {
     client.unwrap().start().await.unwrap();
 }
 
+async fn err_handler(error: poise::FrameworkError<'_, Data, Error>) {
+    match error {
+        poise::FrameworkError::Command { error, ctx, .. } => {
+            println!(
+                "s-ssomething happened while executing the last command, {} >_<;;\n${}",
+                ctx.command().name,
+                error
+            );
+            let reply = CreateReply::default().reply(true).ephemeral(true).content(
+                "s-something bad happened while executing that command,,, >_<;; awawawa..",
+            );
+            let _ = ctx.send(reply).await;
+        }
+        _ => {
+            let _ = poise::builtins::on_error(error).await;
+        }
+    }
+}
+
 async fn event_handler(
     framework: poise::FrameworkContext<'_, Data, Error>,
     event: &serenity::FullEvent,
@@ -77,7 +99,10 @@ async fn event_handler(
 
     match event {
         serenity::FullEvent::Ready { data_about_bot, .. } => {
-            println!("Logged in as {}", data_about_bot.user.name);
+            println!(
+                "poke poke,, logged in on {} >w< nya~?",
+                data_about_bot.user.name
+            );
             let commands = &framework.options().commands;
             let create_commands = poise::builtins::create_application_commands(commands);
 
@@ -88,15 +113,17 @@ async fn event_handler(
                 return Ok(());
             }
             let guild_id = match new_message.guild_id {
-                Some(guild_id) => guild_id,
-                None => return Ok(()),
+                Some(guild_id) => guild_id.get(),
+                None => new_message.channel_id.get(),
             };
+            // easter egg
+
             let response = meow::meow_handler(&new_message.content);
             if let Some(response) = response {
                 if meow::is_meow(&new_message.content) {
                     let snapshot = {
                         let mut lb = data.meowslb.lock().await;
-                        let guild_lb = lb.entry(guild_id.get()).or_default();
+                        let guild_lb = lb.entry(guild_id).or_default();
                         let count = guild_lb.entry(new_message.author.id.get()).or_insert(0);
                         *count += 1;
                         lb.clone()

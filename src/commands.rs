@@ -7,7 +7,13 @@ use std::env::var;
 #[poise::command(slash_command, prefix_command)]
 pub async fn leaderboard(ctx: Context<'_>) -> Result<(), Error> {
     let data = &*ctx.data().meowslb.lock().await;
-    let servermeows = data.get(&ctx.guild_id().unwrap().get());
+    if !ctx.guild_id().is_some() {
+        ctx.reply("bwaa u cant view the leaderboard in dms,,, >.<")
+            .await?;
+        return Ok(());
+    }
+    let id = ctx.guild_id().unwrap().get();
+    let servermeows = data.get(&id);
     match servermeows {
         None => {
             ctx.reply("guys,, you gotta step up your meowing game >_<!! there's no tracked meows in the current server,,").await?;
