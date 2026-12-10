@@ -112,26 +112,27 @@ async fn event_handler(
             if new_message.author.bot {
                 return Ok(());
             }
-            let guild_id = match new_message.guild_id {
-                Some(guild_id) => guild_id.get(),
-                None => new_message.channel_id.get(),
-            };
-            // easter egg
 
             let response = meow::meow_handler(&new_message.content);
             if let Some(response) = response {
                 if meow::is_meow(&new_message.content) {
-                    let snapshot = {
-                        let mut lb = data.meowslb.lock().await;
-                        let guild_lb = lb.entry(guild_id).or_default();
-                        let count = guild_lb.entry(new_message.author.id.get()).or_insert(0);
-                        *count += 1;
-                        lb.clone()
-                    };
-                    fs::write(
-                        "meows.json",
-                        serde_json::to_string_pretty(&SavedData { meowslb: snapshot })?,
-                    )?;
+                    match new_message.guild_id {
+                        Some(guild_id) => {
+                            let snapshot = {
+                                let mut lb = data.meowslb.lock().await;
+                                let guild_lb = lb.entry(guild_id.get()).or_default();
+                                let count =
+                                    guild_lb.entry(new_message.author.id.get()).or_insert(0);
+                                *count += 1;
+                                lb.clone()
+                            };
+                            fs::write(
+                                "meows.json",
+                                serde_json::to_string_pretty(&SavedData { meowslb: snapshot })?,
+                            )?;
+                        }
+                        None => {}
+                    }
                 }
                 new_message.reply(ctx, response).await?;
             }
