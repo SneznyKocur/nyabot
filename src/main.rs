@@ -112,11 +112,9 @@ async fn event_handler(
             if new_message.author.bot {
                 return Ok(());
             }
-            println!("{:#?}", new_message.content);
             // wife :3
             match new_message.guild_id {
                 Some(_) => {
-                    println!("in a server");
                     if (new_message
                         .content
                         .to_lowercase()
@@ -138,7 +136,6 @@ async fn event_handler(
                     }
                 }
                 None => {
-                    println!("not in a server");
                     if (new_message.content.to_lowercase().starts_with("i love y")
                         || new_message.content.to_lowercase().starts_with("i love u"))
                     {
