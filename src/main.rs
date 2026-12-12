@@ -112,6 +112,27 @@ async fn event_handler(
             if new_message.author.bot {
                 return Ok(());
             }
+            println!("{:#?}", new_message.content);
+            // wife :3
+            if (new_message
+                .content
+                .to_lowercase()
+                .starts_with("<@1485069825473515610> i love y")
+                || new_message
+                    .content
+                    .to_lowercase()
+                    .starts_with("<@1485069825473515610> i love u"))
+            {
+                if (new_message.author.id.get() == 1066070647937175723) {
+                    new_message
+                        .reply(ctx, "i-i.. i love you too mayow >.<;;;;")
+                        .await?;
+                } else {
+                    new_message
+                        .reply(ctx, "i love you too,, but not as much as may >_<!!,,")
+                        .await?;
+                }
+            }
 
             let response = meow::meow_handler(&new_message.content);
             if let Some(response) = response {
