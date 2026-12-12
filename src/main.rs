@@ -114,6 +114,44 @@ async fn event_handler(
             }
             println!("{:#?}", new_message.content);
             // wife :3
+            match new_message.guild_id {
+                Some(_) => {
+                    if (new_message
+                        .content
+                        .to_lowercase()
+                        .starts_with("<@1485069825473515610> i love y")
+                        || new_message
+                            .content
+                            .to_lowercase()
+                            .starts_with("<@1485069825473515610> i love u"))
+                    {
+                        if (new_message.author.id.get() == 1066070647937175723) {
+                            new_message
+                                .reply(ctx, "i-i.. i love you too mayow >.<;;;;")
+                                .await?;
+                        } else {
+                            new_message
+                                .reply(ctx, "i love you too,, but not as much as may >_<!!,,")
+                                .await?;
+                        }
+                    }
+                }
+                None => {
+                    if (new_message.content.to_lowercase().starts_with("i love y")
+                        || new_message.content.to_lowercase().starts_with("i love u"))
+                    {
+                        if (new_message.author.id.get() == 1066070647937175723) {
+                            new_message
+                                .reply(ctx, "i-i.. i love you too mayow >.<;;;;")
+                                .await?;
+                        } else {
+                            new_message
+                                .reply(ctx, "i love you too,, but not as much as may >_<!!,,")
+                                .await?;
+                        }
+                    }
+                }
+            }
             if (new_message
                 .content
                 .to_lowercase()
